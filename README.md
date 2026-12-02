@@ -1,4 +1,4 @@
-# Dokumentasi-Lab-IC
+# Dokumentasi Lab IC
 
 Repositori ini berisi dokumentasi dan file pendukung dari beberapa proyek perancangan perangkat keras digital.
 
@@ -12,10 +12,10 @@ documentation/
 │       ├── sram_import.md
 │       └── sram_wrapper.sv
 │
-└── puf/
+└── upf/
     ├── full.tcl
     ├── power_intent.upf
-    └── puf.md
+    └── upf.md
 ```
 
 ## 1. Import SRAM Macro
@@ -28,15 +28,15 @@ Folder ini berisi dokumentasi dan file yang berkaitan dengan proses integrasi SR
 - `sram_import.md` – Menjelaskan langkah-langkah import dan penggunaan SRAM Macro.
 - `sram_wrapper.sv` – Modul SystemVerilog untuk menghubungkan SRAM Macro dengan desain utama.
 
-## 2. PUF (Physically Unclonable Function)
+## 2. Power Intent (UPF)
 
-**Folder:** `puf/`
+**Folder:** `upf/`
 
-Folder ini berisi dokumentasi dan file pendukung untuk implementasi PUF.
+Folder ini berisi dokumentasi dan file yang berkaitan dengan konfigurasi Power Intent menggunakan Unified Power Format (UPF).
 
-- `puf.md` – Dokumentasi utama mengenai implementasi PUF.
+- `upf.md` – Dokumentasi mengenai konfigurasi dan penggunaan UPF.
 - `full.tcl` – Script Tcl yang digunakan dalam proses implementasi.
-- `power_intent.upf` – File untuk mendefinisikan konfigurasi power pada desain.
+- `power_intent.upf` – File yang berisi konfigurasi power intent pada desain.
 
 ## Catatan
 

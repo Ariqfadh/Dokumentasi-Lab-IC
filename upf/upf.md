@@ -54,6 +54,7 @@ set_domain_supply_net PD_TOP -primary_power_net VDD_SOC -primary_ground_net VSS
 set_domain_supply_net PD_SOC -primary_power_net VDD_SOC -primary_ground_net VSS
 set_domain_supply_net PD_DIGI -primary_power_net VDD_ADC_D -primary_ground_net VSS
 ```
+Untuk pembuatan file UPF yang lebih lanjut dapat melihat referensi pada https://chipverify.com/unified-power-format/
 
 ## **5. Memuat File UPF ke Innovus**
 

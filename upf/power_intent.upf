@@ -1,0 +1,17 @@
+# 1. Bikin Power Domain
+# Domain utama (Top) mencakup semuanya secara default
+create_power_domain PD_TOP
+
+# Domain spesifik untuk block SOC dan DIGI
+create_power_domain PD_SOC -elements {u_top_soc_dteti_v5}
+create_power_domain PD_DIGI -elements {u_digitop}
+
+# 2. Bikin Supply Net (Kabel Logik)
+create_supply_net VDD_SOC -domain PD_TOP
+create_supply_net VDD_ADC_D -domain PD_TOP
+create_supply_net VSS -domain PD_TOP
+
+# 3. Tentukan Power & Ground Utama untuk Tiap Domain
+set_domain_supply_net PD_TOP -primary_power_net VDD_SOC -primary_ground_net VSS
+set_domain_supply_net PD_SOC -primary_power_net VDD_SOC -primary_ground_net VSS
+set_domain_supply_net PD_DIGI -primary_power_net VDD_ADC_D -primary_ground_net VSS

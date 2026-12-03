@@ -5,48 +5,46 @@ Repositori ini berisi dokumentasi dan file pendukung dari berbagai proses peranc
 ## **Struktur Folder**
 
 ```
-documentation/
-├── digital-ic-flow/
-│   ├── genus/
-│   │   ├── genus.md
-│   │   └── script_genus.tcl
-│   ├── innovus/
-│   │   ├── default.tcl
-│   │   └── innovus.md
-│   ├── tempus/
-│   └── xcelium/
-│       ├── counter.v
-│       ├── run_xrun.sh
-│       ├── sim_commands.tcl
-│       ├── tb_counter.v
-│       └── xcelium.md
-│
-├── innovus-useful/
-│   └── write-save-db.md
-│
-├── linux/
-│   ├── file-management.md
-│   ├── file-transfer.md
-│   └── file-viewing.md
-│
-├── macro_import/
-│   └── sram/
-│       ├── ReadWriteMech.md
-│       ├── sram_import.md
-│       └── sram_wrapper.sv
-│
-├── report-gen/
-│   ├── radix_mult_trunct1_area.rpt
-│   ├── radix_mult_trunct_timing.rpt
-│   ├── report-gen.md
-│   └── timing-report-read.md
-│
-├── upf/
-│   ├── full.tcl
-│   ├── power_intent.upf
-│   └── upf.md
-│
-└── README.md
+documentation
+├── digital-ic-flow
+│   ├── conformal
+│   │   └── conformal.md
+│   ├── genus
+│   │   ├── genus.md
+│   │   └── script_genus.tcl
+│   ├── innovus
+│   │   ├── default.tcl
+│   │   └── innovus.md
+│   ├── tempus
+│   ├── voltus
+│   │   └── voltus.md
+│   └── xcelium
+│       ├── counter.v
+│       ├── run_xrun.sh
+│       ├── sim_commands.tcl
+│       ├── tb_counter.v
+│       └── xcelium.md
+├── innovus-useful
+│   └── write-save_db.md
+├── linux
+│   ├── file-management.md
+│   ├── file-transfer.md
+│   └── file-viewing.md
+├── macro_import
+│   └── sram
+│       ├── ReadWriteMech.md
+│       ├── sram_import.md
+│       └── sram_wrapper.sv
+├── README.md
+├── report-gen
+│   ├── radix_mult_trunct1_area.rpt
+│   ├── radix_mult_trunct_timing.rpt
+│   ├── report-gen.md
+│   └── timing-report-read.md
+└── upf
+    ├── full.tcl
+    ├── power_intent.upf
+    └── upf.md
 ```
 
 ## **1. Digital IC Design Flow**

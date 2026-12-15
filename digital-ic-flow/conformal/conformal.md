@@ -1,6 +1,4 @@
-
-```
-# Conformal – Logic Equivalence Checking
+# **Conformal – Logic Equivalence Checking**
 
 Dokumentasi ini membahas proses **Logic Equivalence Checking (LEC) menggunakan Cadence Conformal**. LEC merupakan proses untuk memverifikasi apakah dua implementasi desain memiliki perilaku logika yang ekuivalen.
 
@@ -8,56 +6,52 @@ Pada synthesis flow, LEC digunakan untuk membandingkan RTL design sebelum synthe
 
 Tujuannya adalah memastikan bahwa proses synthesis tidak mengubah fungsi logika dari desain RTL.
 
-## 1. LEC Flow
+## **1. LEC Flow**
 
 Secara umum, proses Logic Equivalence Checking terdiri dari beberapa tahapan:
-```
 
-RTL Design\
-(Golden)\
-|\
-|\
-v\
-Read Golden Design\
-|\
-|\
-v\
-Read Revised Design\
-|\
-v\
-Library Setup\
-|\
-v\
-Compare Point Setup\
-|\
-v\
-Run Compare\
-|\
-v\
-Analyze Results\
-|\
-v\
+```
+RTL Design
+(Golden)
+    |
+    v
+Read Golden Design
+    |
+    v
+Read Revised Design
+    |
+    v
+Library Setup
+    |
+    v
+Compare Point Setup
+    |
+    v
+Run Compare
+    |
+    v
+Analyze Results
+    |
+    v
 Verification Report
-
 ```
 
-## 2. Struktur Direktori
+## **2. Struktur Direktori**
 
 Contoh struktur direktori yang digunakan:
+
 ```
-
-comb_mult/\
-├── rtl/\
-│   └── comb_mult.sv\
-├── syn/\
-│   └── outputs/\
-│       └── comb_mult_netlist.v\
-└── conformal/\
-├── run_lec.do\
-├── lec.log\
-└── conformal.md
-
-````
+comb_mult/
+├── rtl/
+│   └── comb_mult.sv
+├── syn/
+│   └── outputs/
+│       └── comb_mult_netlist.v
+└── conformal/
+    ├── run_lec.do
+    ├── lec.log
+    └── conformal.md
+```
 
 Keterangan:
 
@@ -69,28 +63,28 @@ Keterangan:
 | `lec.log` | Log hasil eksekusi Conformal. |
 | `conformal.md` | Dokumentasi proses Logic Equivalence Checking. |
 
-## 3. Library Setup
+## **3. Library Setup**
 
 Tahap pertama adalah membaca standard-cell library yang digunakan oleh gate-level netlist.
 
 Contoh konfigurasi:
 
-```tcl
+```
 set log file lec.log -replace
 
 read library -both -liberty \
     /home/abid/Cadence/tsmcn65/tcbn65lpbwp7ttc_ccs.lib \
     /home/abid/Cadence/tsmcn65/tphn65lpnv2od3_sltc.lib
-````
+```
 
 Penjelasan:
 
-| Command        | Fungsi                                                                |
-| -------------- | --------------------------------------------------------------------- |
+| Command | Fungsi |
+|---|---|
 | `set log file` | Menentukan nama file log dan mengganti log sebelumnya jika sudah ada. |
-| `read library` | Membaca library yang digunakan selama proses LEC.                     |
-| `-both`        | Menggunakan library untuk Golden dan Revised Design.                  |
-| `-liberty`     | Menentukan format library yang dibaca, yaitu Liberty.                 |
+| `read library` | Membaca library yang digunakan selama proses LEC. |
+| `-both` | Menggunakan library untuk Golden dan Revised Design. |
+| `-liberty` | Menentukan format library yang dibaca, yaitu Liberty. |
 
 Pastikan seluruh library yang dibutuhkan oleh gate-level netlist sudah dimasukkan.
 
@@ -109,12 +103,12 @@ read design -systemverilog -golden -root comb_mult \
 
 Penjelasan:
 
-| Parameter        | Fungsi                                          |
-| ---------------- | ----------------------------------------------- |
-| `read design`    | Membaca source design.                          |
-| `-systemverilog` | Mengaktifkan parsing SystemVerilog.             |
-| `-golden`        | Menentukan desain sebagai referensi pembanding. |
-| `-root`          | Menentukan top-level module.                    |
+| Parameter | Fungsi |
+|---|---|
+| `read design` | Membaca source design. |
+| `-systemverilog` | Mengaktifkan parsing SystemVerilog. |
+| `-golden` | Menentukan desain sebagai referensi pembanding. |
+| `-root` | Menentukan top-level module. |
 
 Pada contoh ini, top-level module yang digunakan adalah `comb_mult`.
 
@@ -131,12 +125,12 @@ read design -verilog2k -revised -root comb_mult \
 
 Penjelasan:
 
-| Parameter     | Fungsi                                                  |
-| ------------- | ------------------------------------------------------- |
-| `read design` | Membaca gate-level netlist.                             |
-| `-verilog2k`  | Mengaktifkan parsing Verilog-2001.                      |
-| `-revised`    | Menentukan desain sebagai implementasi hasil synthesis. |
-| `-root`       | Menentukan top-level module.                            |
+| Parameter | Fungsi |
+|---|---|
+| `read design` | Membaca gate-level netlist. |
+| `-verilog2k` | Mengaktifkan parsing Verilog-2001. |
+| `-revised` | Menentukan desain sebagai implementasi hasil synthesis. |
+| `-root` | Menentukan top-level module. |
 
 Pastikan gate-level netlist menggunakan nama top-level module yang sesuai dengan Golden Design.
 
@@ -200,9 +194,9 @@ report compare data -noneq
 
 Penjelasan:
 
-| Command                      | Fungsi                                                     |
-| ---------------------------- | ---------------------------------------------------------- |
-| `report verification`        | Menampilkan ringkasan hasil verification.                  |
+| Command | Fungsi |
+|---|---|
+| `report verification` | Menampilkan ringkasan hasil verification. |
 | `report compare data -noneq` | Menampilkan informasi compare points yang tidak ekuivalen. |
 
 Hasil verification perlu diperiksa untuk memastikan tidak ada unmatched, aborted, atau non-equivalent points yang belum terselesaikan.
@@ -221,7 +215,7 @@ Opsi `-force` digunakan untuk keluar tanpa menunggu konfirmasi tambahan.
 
 Seluruh command LEC disimpan dalam file `run_lec.do`.
 
-Terdapat dua cara untuk mendapatkan script tersebut:
+Terdapat dua cara untuk mendapatkan script tersebut.
 
 ### **11.1 Membuat Script Secara Manual**
 
@@ -230,7 +224,7 @@ Buat file `run_lec.do`, kemudian masukkan seluruh command yang diperlukan untuk 
 Contoh:
 
 ```
-// Setup Environment & Libraries
+ // Setup Environment & Libraries
 set log file lec.log -replace
 
 read library -both -liberty \
@@ -283,12 +277,12 @@ Perintah tersebut menjalankan Conformal dalam mode non-GUI menggunakan script `r
 
 Penjelasan:
 
-| Parameter           | Fungsi                                                     |
-| ------------------- | ---------------------------------------------------------- |
-| `lec`               | Menjalankan Cadence Conformal.                             |
-| `-xl`               | Memilih mode XL.                                           |
-| `-nogui`            | Menjalankan Conformal tanpa graphical interface.           |
-| `-dofile`           | Menentukan script Tcl/DO yang akan dieksekusi.             |
+| Parameter | Fungsi |
+|---|---|
+| `lec` | Menjalankan Cadence Conformal. |
+| `-xl` | Memilih mode XL. |
+| `-nogui` | Menjalankan Conformal tanpa graphical interface. |
+| `-dofile` | Menentukan script Tcl/DO yang akan dieksekusi. |
 | `tee conformal.log` | Menampilkan output terminal sekaligus menyimpannya ke log. |
 
 Untuk memonitor log dari terminal lain:
@@ -313,12 +307,12 @@ Hasil yang diharapkan adalah seluruh compare points berhasil dibuktikan ekuivale
 
 Secara umum, terdapat beberapa kemungkinan hasil:
 
-| Status         | Keterangan                                                                  |
-| -------------- | --------------------------------------------------------------------------- |
-| Equivalent     | Golden dan Revised Design terbukti memiliki fungsi logika yang sama.        |
-| Non-Equivalent | Ditemukan perbedaan fungsi logika antara kedua desain.                      |
-| Abort          | Conformal tidak dapat menyelesaikan pembuktian pada compare point tertentu. |
-| Unmatched      | Compare point pada Golden dan Revised Design tidak berhasil dipasangkan.    |
+| Status | Keterangan |
+|---|---|
+| Equivalent | Golden dan Revised Design terbukti memiliki fungsi logika yang sama. |
+| Non-Equivalent | Ditemukan perbedaan fungsi logika antara kedua desain. |
+| Abort | Conformal tidak dapat menyelesaikan pembuktian pada compare point tertentu. |
+| Unmatched | Compare point pada Golden dan Revised Design tidak berhasil dipasangkan. |
 
 Jika ditemukan Non-Equivalent, periksa kembali RTL dan gate-level netlist.
 
@@ -358,11 +352,3 @@ Hasil LEC digunakan untuk memastikan bahwa gate-level netlist hasil synthesis te
 - Cadence Conformal Equivalence Checking User Guide.
 - Cadence Genus Synthesis User Guide.
 - `genus/genus.md` - Dokumentasi RTL Synthesis menggunakan Genus.
-
-```
-
-**Catatan teknis:** Ada dua hal yang perlu diperhatikan:
-
-1. `write_lec_do` memiliki opsi dan perilaku yang dapat berbeda berdasarkan versi Genus. Jadi command di dokumentasi ini menunjukkan penggunaan dasarnya, bukan jaminan bahwa semua versi menghasilkan nama file atau konfigurasi yang sama.
-2. Status `Equivalent` harus mencakup seluruh compare points yang relevan. Jangan menyimpulkan PASS hanya dari tidak adanya pesan error.
-```

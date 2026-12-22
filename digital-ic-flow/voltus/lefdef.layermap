@@ -1,0 +1,24 @@
+# May differs for different PDKs
+# Type    QRC Name    Format    LEF/DEF Name
+
+metal    metal1      lefdef    M1
+metal    metal2      lefdef    M2
+metal    metal3      lefdef    M3
+metal    metal4      lefdef    M4
+metal    metal5      lefdef    M5
+metal    metal6      lefdef    M6
+metal    metal7      lefdef    M7
+metal    metal8      lefdef    M8
+metal    metal9      lefdef    M9
+metal    metal10     lefdef    AP
+
+via      VIA1        lefdef    VIA1
+via      VIA2        lefdef    VIA2
+via      VIA3        lefdef    VIA3
+via      VIA4        lefdef    VIA4
+via      VIA5        lefdef    VIA5
+via      VIA6        lefdef    VIA6
+via      VIA7        lefdef    VIA7
+via      VIA8        lefdef    VIA8
+via      VIA9        lefdef    RV
+

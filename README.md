@@ -105,3 +105,5 @@ Membahas proses cell characterization menggunakan Cadence Liberate untuk menghas
 
 - [`liberate.md`](digital-ic-flow/liberate/liberate.md) – Pand
 
+
+Kalau ada yang kurang dimengerti bisa dicheck contohnya di /home/ariq/Cadence/tsmc65_lp/Digital/dteti-cadence-explore-new
